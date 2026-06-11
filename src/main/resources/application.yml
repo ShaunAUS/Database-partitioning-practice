@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/partition_study
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  # NOTE: Spring Boot 4 ships Jackson 3 (tools.jackson). In Jackson 3 the
+  # WRITE_DATES_AS_TIMESTAMPS feature moved from SerializationFeature into
+  # DateTimeFeature and is disabled by default, so java.time values already
+  # serialize as ISO-8601 strings. The old
+  # `spring.jackson.serialization.write-dates-as-timestamps: false` key no longer
+  # binds (it is not a SerializationFeature constant) and would fail context
+  # startup, so it is intentionally omitted.
+server:
+  port: 8080
